@@ -30,6 +30,7 @@ The KPI must reconcile with the validated delivery records and the agreed SLA de
 ### Playback
 
 The regional operations director initially requested a real-time dashboard listing every late order across all stores. However, her actual need is to identify underperforming dark-store clusters and hour bands to support decisions about rider allocation, staffing and new-customer promotions. The current city-wide weekly average hides local performance problems. We will build a weekly SLA diagnostic with cluster, hour-band and product-category analysis, highlighting areas below the 80% compliance target. Real-time monitoring and individual late-order listings are not required for the weekly operational review.
+
 ## 3. Ask → Need → Build
 
 | Stakeholder Ask | Actual Business Need | Proposed Solution |
@@ -41,6 +42,7 @@ The regional operations director initially requested a real-time dashboard listi
 ### Need Statement
 
 The regional operations director needs to identify underperforming dark-store clusters and hour bands every week so that she can allocate riders and staff where needed, make informed promotion decisions, and achieve at least 80% SLA compliance in every cluster and hour band by the end of the next quarter.
+
 ## 4. KPI Definition
 
 | Field | Specification |
@@ -54,15 +56,18 @@ The regional operations director needs to identify underperforming dark-store cl
 | Cut By | City, dark-store cluster, hour band and product category. |
 | Target | At least 80% compliance in every cluster and hour band. |
 | Deadline | End of the next quarter. |
-| Starting Point | Pending calculation in Part B, Task 3(a). |
+| Starting Point | 79.01% overall SLA compliance, calculated in Part B, Task 3(a), for the four-week period from 2026-10-05 to 2026-11-01. |
 | Owner | Regional Operations Director |
 | Source | orders table in blinkit_sla.db |
 
 ### Boundary Note
 
-An order delivered in exactly 10 minutes is classified as on time. Using delivery_minutes < 10 instead of delivery_minutes <= 10 would exclude such orders and change the reported compliance.
+Under the agreed SLA rule (delivery_minutes <= 10), overall compliance is 79.01%. If the rule were changed to delivery_minutes < 10, compliance would fall to 57.75%.
 
-Both overall compliance figures and their difference will be recorded after completing Part B, Task 3(a).
+The difference between the two reported figures is 21.26 percentage points. This demonstrates why the treatment of orders delivered in exactly 10 minutes must be explicitly documented.
+
+The official KPI uses delivery_minutes <= 10 and excludes cancelled orders from the denominator. The current overall compliance is 0.99 percentage points below the 80% target.
+
 ## 5. Decision Log and Scope
 
 ### Decision Log
