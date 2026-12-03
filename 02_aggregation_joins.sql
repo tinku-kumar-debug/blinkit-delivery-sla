@@ -17,7 +17,7 @@ FROM orders AS o
 INNER JOIN dark_stores AS d
 ON o.store_id = d.store_id
 GROUP BY d.city;
--- SLA compliance by cluster
+-- (b) SLA compliance by cluster
 SELECT d.cluster,
        ROUND(SUM(o.within_sla) * 100.0 / COUNT(o.delivery_minutes), 2) AS compliance_pct
 FROM orders AS o
